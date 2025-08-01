@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SBOV Login Portal</title>
+  <link rel="icon" href="image/logo.jpg" type="image/png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      background: linear-gradient(270deg, #003366, #0059b3, #3399ff);
+      background-size: 600% 600%;
+      animation: gradientBG 10s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .login-box, .loading-screen {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      width: 360px;
+      text-align: center;
+      display: none;
+    }
+
+    .login-box.active, .loading-screen.active {
+      display: block;
+    }
+
+    .login-box img,
+    .loading-screen img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    .login-box h2,
+    .loading-screen h2 {
+      margin-bottom: 20px;
+      color: #003366;
+    }
+    .loading-screen.active,.hello{
+      border-radius: 50px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .checkbox {
+      text-align: left;
+      font-size: 13px;
+      margin: 10px 0 20px;
+    }
+
+    .checkbox input {
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .checkbox label a {
+      color: #0052cc;
+      text-decoration: none;
+    }
+
+    .checkbox label a:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #003366;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background-color: #0052cc;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .links {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .links a {
+      color: #0052cc;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .spinner {
+      border: 6px solid #ccc;
+      border-top: 6px solid #003366;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Box -->
+  <div class="login-box active" id="loginBox">
+    <img class="hello" src="image/logo.jpg" alt="SBOV Logo">
+    <h2>SBOV Portal Login</h2>
+    <div id="errorMsg" class="error"></div>
+
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Enter your password" required>
+      <span class="toggle-password" onclick="togglePassword()">👁️</span>
+    </div>
+
+    <div class="checkbox">
+      <label>
+        <input type="checkbox" id="agreeTerms">
+        I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+
+    <button class="login-btn" onclick="validateLogin()">Login</button>
+
+    <div class="links">
+      <a href="forget.html">Forgot Password?</a> |
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <img src="image/logo.jpg" alt=" SBOV Logo">
+    <h2>Logging in, please wait...</h2>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    function validateLogin() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const agree = document.getElementById("agreeTerms").checked;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (email === "" || password === "") {
+        errorMsg.textContent = "❌ Please enter email and password.";
+        return;
+      }
+
+      if (!agree) {
+        errorMsg.textContent = "❌ Please agree to the Terms and Privacy Policy.";
+        return;
+      }
+
+      if (password === "1234") {
+        // Hide login, show loading screen
+        document.getElementById("loginBox").classList.remove("active");
+        document.getElementById("loadingScreen").classList.add("active");
+
+        // Redirect after 5 seconds
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 5000);
+      } else {
+        errorMsg.textContent = "❌ Invalid password.";
+      }
+    }
+
+    function togglePassword() {
+      const pwdField = document.getElementById("password");
+      pwdField.type = pwdField.type === "password" ? "text" : "password";
+    }
+  </script>
+
+</body>
+</html>
